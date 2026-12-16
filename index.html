@@ -3,163 +3,960 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K7 Properties | Bank Transfer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>K7 Hitech Properties | Mauritius Real Estate</title>
+
 <style>
+:root {
+ --navy:#101827;
+ --navy2:#192941;
+ --gold:#cba45d;
+ --gold2:#e5c98e;
+ --white:#fff;
+ --bg:#f3f5f8;
+ --text:#283447;
+ --muted:#778295;
+ --border:#dfe4eb;
+}
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;min-height:100vh;
- display:grid;place-items:center;
- background:#edf2f8;font-family:Arial,sans-serif;color:#142d49
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
+header{
+ background:linear-gradient(135deg,#101827,#263b57);
+ color:white;
+ padding:28px 18px;
+ text-align:center;
+ border-bottom:4px solid var(--gold);
+}
+.brand{
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:var(--gold2);
+}
+.brand span{color:white}
+.tagline{
+ letter-spacing:3px;
+ font-size:11px;
+ margin-top:5px;
+ color:#d5dbe5;
+}
+.header-contact{
+ margin-top:15px;
+ font-size:14px;
+}
+.header-contact a{color:var(--gold2);text-decoration:none}
+.hero{
+ background:var(--navy2);
+ color:white;
+ text-align:center;
+ padding:45px 20px;
+}
+.hero h1{
+ font-size:32px;
+ margin:0 0 10px;
+}
+.hero p{
+ color:#d2d9e3;
+ max-width:650px;
+ margin:auto;
+}
+.gold-line{
+ width:70px;
+ height:3px;
+ background:var(--gold);
+ margin:20px auto;
+}
+.container{
+ max-width:1050px;
+ margin:35px auto;
+ padding:0 16px;
 }
 .card{
- max-width:480px;width:100%;background:white;
- padding:28px;border-radius:22px;
- box-shadow:0 15px 45px #102b4720
+ background:white;
+ padding:27px;
+ margin-bottom:22px;
+ border-radius:12px;
+ box-shadow:0 5px 25px rgba(20,35,55,.055);
+ border:1px solid #e9edf2;
 }
-h1{font-size:25px;margin:0 0 8px}
-.muted{color:#718096;font-size:14px;line-height:1.6}
-.amount{
- background:#f2f7fc;padding:20px;
- border-radius:15px;margin:20px 0
+.section-title{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ border-bottom:1px solid var(--border);
+ padding-bottom:14px;
+ margin-bottom:20px;
 }
-label{display:block;font-weight:bold;font-size:13px;margin:16px 0 8px}
-input{
- width:100%;padding:14px;border:1px solid #d5e0ec;
- border-radius:11px;font-size:15px
+.number{
+ background:var(--navy);
+ color:var(--gold2);
+ min-width:35px;
+ height:35px;
+ display:grid;
+ place-items:center;
+ border-radius:7px;
+ font-weight:bold;
 }
-.account{
- border:1px solid #dce6ef;border-radius:13px;
- padding:15px;margin:15px 0;overflow-wrap:anywhere
+h2{font-size:19px;color:var(--navy);margin:0}
+h3{color:var(--navy)}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 18px;
 }
-.account p{font-size:13px;color:#718096;margin:12px 0 5px}
-.account strong{font-size:15px}
-button,.link{
- display:block;width:100%;padding:15px;
- margin-top:12px;border:0;border-radius:30px;
- background:#0b2b4b;color:white;font-weight:bold;
- font-size:15px;text-align:center;text-decoration:none;
- cursor:pointer
+.full{grid-column:1/-1}
+label{
+ display:block;
+ font-weight:600;
+ font-size:13px;
+ margin:15px 0 7px;
+ color:#364357;
 }
-.secondary{background:#e7f0f8;color:#0b2b4b}
-button:disabled{opacity:.5}
-#status{font-size:13px;color:#64748b;margin-top:12px}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #d6dce5;
+ border-radius:7px;
+ font-size:14px;
+ background:white;
+ color:var(--text);
+ font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #d7b36e;
+ border-color:var(--gold);
+}
+textarea{min-height:100px;resize:vertical}
+small,.muted{color:var(--muted);font-size:12px}
+.notice{
+ padding:17px;
+ background:#fff8e9;
+ border-left:4px solid var(--gold);
+ border-radius:5px;
+ font-size:13px;
+ margin-bottom:18px;
+}
+.terms{
+ border:1px solid var(--border);
+ background:#f8f9fb;
+ padding:18px;
+ max-height:300px;
+ overflow:auto;
+ font-size:13px;
+ line-height:1.8;
+}
+.terms h3{font-size:14px}
+.check{
+ display:flex;
+ gap:11px;
+ align-items:flex-start;
+ margin:17px 0;
+ font-size:13px;
+ line-height:1.6;
+}
+.check input{
+ width:18px;
+ height:18px;
+ margin-top:2px;
+ flex-shrink:0;
+}
+.buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+button{
+ border:0;
+ border-radius:7px;
+ padding:16px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+.primary{
+ background:var(--navy);
+ color:white;
+}
+.primary:hover{background:#263b57}
+.whatsapp{
+ background:#16834d;
+ color:white;
+}
+.whatsapp:hover{background:#106b3e}
+.secondary{
+ background:#e9edf2;
+ color:var(--navy);
+}
+.gold-text{color:#a67c36}
+footer{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:35px 18px;
+ border-top:4px solid var(--gold);
+}
+footer strong{color:var(--gold2)}
+footer a{color:var(--gold2);text-decoration:none}
+.status{
+ display:none;
+ background:#eaf7ef;
+ color:#17683b;
+ padding:15px;
+ margin-top:15px;
+ border-radius:7px;
+ font-size:13px;
+}
+@media(max-width:650px){
+ .grid,.buttons{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .brand{font-size:24px}
+ .hero h1{font-size:25px}
+ .card{padding:19px}
+}
+@media print{
+ body{background:white}
+ header,.hero,footer,.buttons,.no-print{display:none!important}
+ .container{margin:0;max-width:100%}
+ .card{box-shadow:none;break-inside:avoid}
+ .terms{max-height:none;overflow:visible}
+}
 </style>
 </head>
+
 <body>
+
+<header>
+ <div class="brand">K7 <span>HITECH</span> PROPERTIES</div>
+ <div class="tagline">PREMIUM REAL ESTATE SERVICES</div>
+ <div class="header-contact">
+  MAURITIUS &nbsp; | &nbsp;
+  <a href="https://wa.me/23057012560">+230 5701 2560</a>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Professional Property Registration</h1>
+ <div class="gold-line"></div>
+ <p>
+  A professional registration and introduction system
+  for property owners, buyers, tenants, investors,
+  real estate agents and agency partners.
+ </p>
+</section>
+
+<main class="container">
+
 <div class="card">
- <h1>K7 Properties</h1>
- <p class="muted">MCB Direct Bank Transfer</p>
-
- <div class="amount">
-  <label for="amount">Enter confirmed payment amount (MUR)</label>
-  <input id="amount" type="number" min="1" step="0.01"
-   placeholder="Example: 2450.00" required>
-  <p class="muted">Please contact us to confirm your amount before payment.</p>
+ <div class="notice">
+  <strong>CONFIDENTIAL BUSINESS REGISTRATION</strong><br>
+  This form records property enquiries, professional
+  introductions and proposed real estate transactions
+  managed through K7 Hitech Properties.
+  Please complete the relevant sections accurately.
+  Registration does not itself verify identity or establish
+  ownership of a property.
  </div>
-
- <a class="link secondary"
- href="https://wa.me/23057012560?text=Hello%20K7%20Properties%2C%20please%20confirm%20my%20payment%20amount."
- target="_blank">WhatsApp to confirm amount</a>
-
- <a class="link secondary" href="tel:+23057012560">Call +230 5701 2560</a>
-
- <h3>Bank transfer details</h3>
- <div class="account">
-  <p>Bank</p>
-  <strong>MCB Mauritius</strong>
-  <p>Account number</p>
-  <strong>000170510964</strong>
-  <p>IBAN</p>
-  <strong>MU82MCBL091700000964000MUR</strong>
- </div>
-
- <button class="secondary" onclick="copyDetails()">
- Copy bank details
- </button>
-
- <form id="receiptForm">
-  <label for="customer">Your full name</label>
-  <input id="customer" required maxlength="100"
-   placeholder="Enter your name">
-
-  <label for="receipt">Upload bank transfer screenshot</label>
-  <input id="receipt" type="file"
-   accept="image/jpeg,image/png,image/webp,application/pdf"
-   required>
-
-  <button type="submit" id="send">
-   Send payment receipt on WhatsApp
-  </button>
- </form>
-
- <p id="status" role="status">
- Payment is pending verification until K7 Properties confirms receipt.
+ <h3>Welcome to K7 Hitech Properties</h3>
+ <p class="muted">
+  Please complete the registration below. Fields marked
+  with * are compulsory. Your information will be used
+  for the stated real estate business purposes.
  </p>
 </div>
 
-<script>
-function copyDetails(){
- const details =
- "MCB Mauritius\n"+
- "Account: 000170510964\n"+
- "IBAN: MU82MCBL091700000964000MUR";
+<form id="k7form">
 
- navigator.clipboard.writeText(details)
- .then(()=>alert("Bank details copied."));
+<!-- SECTION 1 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">01</div>
+  <h2>Registration & Client Classification</h2>
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Registration category *</label>
+   <select name="category" required>
+    <option value="">Select category</option>
+    <option>Property Owner</option>
+    <option>Landlord</option>
+    <option>Seller</option>
+    <option>Buyer</option>
+    <option>Tenant</option>
+    <option>Investor</option>
+    <option>Real Estate Agent</option>
+    <option>Real Estate Agency</option>
+    <option>Property Representative</option>
+    <option>Developer</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Purpose of registration *</label>
+   <select name="purpose" required>
+    <option value="">Select purpose</option>
+    <option>Property Sale</option>
+    <option>Property Purchase</option>
+    <option>Property Rental</option>
+    <option>Property Investment</option>
+    <option>Property Management</option>
+    <option>Agency Cooperation</option>
+    <option>Property Introduction</option>
+    <option>Business Partnership</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Registration reference</label>
+   <input id="reference" name="reference" readonly>
+  </div>
+
+  <div>
+   <label>Registration date and time</label>
+   <input id="regdate" name="regdate" readonly>
+  </div>
+ </div>
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">02</div>
+  <h2>Personal & Professional KYC</h2>
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Full legal name *</label>
+   <input name="fullname" required placeholder="Full name">
+  </div>
+
+  <div>
+   <label>Company / Agency name</label>
+   <input name="company" placeholder="Business name">
+  </div>
+
+  <div>
+   <label>Mobile / WhatsApp number *</label>
+   <input name="mobile" type="tel" required>
+  </div>
+
+  <div>
+   <label>Email address *</label>
+   <input name="email" type="email" required>
+  </div>
+
+  <div>
+   <label>Country of residence *</label>
+   <input name="country" required value="Mauritius">
+  </div>
+
+  <div>
+   <label>Nationality</label>
+   <input name="nationality">
+  </div>
+
+  <div>
+   <label>Professional position</label>
+   <input name="position" placeholder="Director / Agent / Owner">
+  </div>
+
+  <div>
+   <label>Business registration number</label>
+   <input name="businessid">
+  </div>
+
+  <div class="full">
+   <label>Business / Residential address</label>
+   <textarea name="contactaddress"></textarea>
+  </div>
+
+  <div class="full">
+   <label>Nature of professional relationship</label>
+   <select name="relationship">
+    <option>Direct Client</option>
+    <option>Authorised Representative</option>
+    <option>Business Partner</option>
+    <option>Independent Agent</option>
+    <option>Agency Partner</option>
+    <option>Other</option>
+   </select>
+  </div>
+ </div>
+ <p class="muted">
+  Identity and authority documents, where necessary,
+  should be verified separately through an appropriate
+  secure process. Do not submit identity document
+  numbers or copies through this WhatsApp form.
+ </p>
+</div>
+
+<!-- SECTION 3 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">03</div>
+  <h2>Property Registration</h2>
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Property category *</label>
+   <select name="propertytype" required>
+    <option value="">Select property</option>
+    <option>Luxury Villa</option>
+    <option>Residential House</option>
+    <option>Apartment</option>
+    <option>Penthouse</option>
+    <option>Land / Plot</option>
+    <option>Commercial Property</option>
+    <option>Office Space</option>
+    <option>Retail Space</option>
+    <option>Industrial Property</option>
+    <option>Hotel / Guest House</option>
+    <option>Development Project</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Transaction type *</label>
+   <select name="transaction" required>
+    <option value="">Select transaction</option>
+    <option>For Sale</option>
+    <option>For Rent</option>
+    <option>For Lease</option>
+    <option>Investment</option>
+    <option>Joint Venture</option>
+   </select>
+  </div>
+
+  <div class="full">
+   <label>Full property location *</label>
+   <input name="location" required
+   placeholder="District, town, street or property address">
+  </div>
+
+  <div>
+   <label>Property owner name</label>
+   <input name="owner">
+  </div>
+
+  <div>
+   <label>Owner contact (if authorised)</label>
+   <input name="ownercontact">
+  </div>
+
+  <div>
+   <label>Asking price / Rental price *</label>
+   <input name="price" required placeholder="e.g. MUR 15,000,000">
+  </div>
+
+  <div>
+   <label>Currency</label>
+   <select name="currency">
+    <option>MUR</option>
+    <option>EUR</option>
+    <option>USD</option>
+    <option>GBP</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Number of bedrooms</label>
+   <input name="bedrooms" type="number" min="0">
+  </div>
+
+  <div>
+   <label>Land / Property size</label>
+   <input name="size" placeholder="m² / acres">
+  </div>
+
+  <div>
+   <label>Ownership / Authority status</label>
+   <select name="ownership">
+    <option>Owner claims direct ownership</option>
+    <option>Authorised representative</option>
+    <option>Agency mandate</option>
+    <option>Ownership not yet verified</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Property availability</label>
+   <select name="availability">
+    <option>Available</option>
+    <option>Under negotiation</option>
+    <option>Reserved</option>
+    <option>Sold / Rented</option>
+    <option>To be confirmed</option>
+   </select>
+  </div>
+
+  <div class="full">
+   <label>Property description and additional details</label>
+   <textarea name="description"
+   placeholder="Describe the property, facilities, views, access and conditions..."></textarea>
+  </div>
+ </div>
+</div>
+
+<!-- SECTION 4 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">04</div>
+  <h2>Client & Property Introduction Record</h2>
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Introduced by *</label>
+   <input name="introducer" value="K7 Hitech Properties" required>
+  </div>
+
+  <div>
+   <label>Introduction date *</label>
+   <input name="introdate" type="date" required>
+  </div>
+
+  <div>
+   <label>Introduction channel</label>
+   <select name="channel">
+    <option>WhatsApp</option>
+    <option>Telephone</option>
+    <option>Email</option>
+    <option>Website</option>
+    <option>Personal Meeting</option>
+    <option>Property Viewing</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Introduced party</label>
+   <input name="introducedparty"
+   placeholder="Name of owner, buyer or agent">
+  </div>
+
+  <div class="full">
+   <label>Property / Client reference details</label>
+   <textarea name="introdetails"
+   placeholder="Describe who introduced whom, which property and when..."></textarea>
+  </div>
+ </div>
+</div>
+
+<!-- SECTION 5 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">05</div>
+  <h2>Commission & Commercial Agreement</h2>
+ </div>
+
+ <div class="notice">
+  Commission and remuneration must be expressly
+  agreed by the relevant parties in writing.
+  Registration alone does not create an automatic
+  commission entitlement.
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Commission arrangement</label>
+   <select name="commissiontype">
+    <option>To be agreed separately</option>
+    <option>Percentage of sale price</option>
+    <option>Fixed introduction fee</option>
+    <option>Rental commission</option>
+    <option>Agency cooperation fee</option>
+    <option>No commission arrangement</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Proposed commission percentage</label>
+   <input name="commission" type="number"
+   min="0" max="100" step="0.01" placeholder="%">
+  </div>
+
+  <div>
+   <label>Commission amount</label>
+   <input name="commissionamount" placeholder="Currency and amount">
+  </div>
+
+  <div>
+   <label>Responsible paying party</label>
+   <select name="payer">
+    <option>To be agreed</option>
+    <option>Seller / Owner</option>
+    <option>Buyer</option>
+    <option>Landlord</option>
+    <option>Tenant</option>
+    <option>Agency</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Proposed protection period</label>
+   <select name="protection">
+    <option>To be agreed in signed agreement</option>
+    <option>30 days</option>
+    <option>60 days</option>
+    <option>90 days</option>
+    <option>180 days</option>
+    <option>12 months</option>
+    <option>Other agreed period</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Commercial agreement reference</label>
+   <input name="agreementref"
+   placeholder="Separate agreement reference">
+  </div>
+ </div>
+</div>
+
+<!-- SECTION 6 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">06</div>
+  <h2>Non-Circumvention & Confidentiality</h2>
+ </div>
+
+ <div class="terms">
+
+  <h3>K7 HITECH PROPERTIES</h3>
+  <strong>PROPERTY INTRODUCTION AND NON-CIRCUMVENTION ACKNOWLEDGEMENT</strong>
+
+  <p><strong>1. Recognition of Introduction</strong><br>
+  The registering party acknowledges that K7 Hitech
+  Properties may introduce property owners, buyers,
+  sellers, tenants, landlords, investors, agents,
+  agencies and other professional contacts.</p>
+
+  <p><strong>2. Non-Circumvention</strong><br>
+  In relation to a documented introduction and any
+  separate signed commercial agreement, the parties
+  agree not to knowingly bypass or circumvent K7 Hitech
+  Properties for the purpose of avoiding an agreed
+  commission, introduction fee or contractual obligation.</p>
+
+  <p><strong>3. Direct Communication</strong><br>
+  Direct communication between introduced parties
+  does not, by itself, cancel a valid commission or
+  contractual obligation previously agreed in writing.</p>
+
+  <p><strong>4. Confidentiality</strong><br>
+  Contact details, property information, commercial
+  terms and other confidential information obtained
+  through K7 Hitech Properties must not be improperly
+  disclosed or used to defeat an agreed professional
+  arrangement.</p>
+
+  <p><strong>5. Commission Protection</strong><br>
+  Commission entitlement, rates, payment conditions,
+  responsible parties and any applicable protection
+  period must be specified in a separate written
+  agreement signed by the relevant parties.</p>
+
+  <p><strong>6. Existing Relationships</strong><br>
+  This acknowledgement does not claim ownership
+  over independently established relationships or
+  contacts that existed before the documented
+  introduction. Any pre-existing relationship should
+  be disclosed and recorded.</p>
+
+  <p><strong>7. Duration</strong><br>
+  Any non-circumvention obligation shall apply only
+  for the period expressly agreed in the applicable
+  signed agreement, subject to applicable law.</p>
+
+  <p><strong>8. Legal Compliance</strong><br>
+  This acknowledgement is subject to the laws of
+  Mauritius. Nothing in this document overrides
+  statutory rights or mandatory legal requirements.</p>
+
+  <p><strong>9. Separate Agreement</strong><br>
+  Where required, the parties shall execute a separate
+  agency mandate, introduction agreement, commission
+  agreement or non-circumvention contract.</p>
+
+ </div>
+
+ <label class="check">
+  <input type="checkbox" name="noncirc" required>
+  <span>I acknowledge the non-circumvention and
+  confidentiality provisions above and agree to
+  comply with applicable separately signed
+  commercial obligations.</span>
+ </label>
+
+ <label class="check">
+  <input type="checkbox" name="truth" required>
+  <span>I confirm that the information supplied is
+  accurate to the best of my knowledge and that
+  I am authorised to provide it.</span>
+ </label>
+
+ <label class="check">
+  <input type="checkbox" name="authority" required>
+  <span>I understand that registration does not
+  constitute proof of ownership, identity verification
+  or an agency mandate.</span>
+ </label>
+</div>
+
+<!-- SECTION 7 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">07</div>
+  <h2>Privacy & Data Consent</h2>
+ </div>
+
+ <p class="muted">
+  K7 Hitech Properties will use the information
+  provided for the purposes of property registration,
+  client communication, introductions, transaction
+  administration and related professional services.
+  Personal information should only be collected and
+  retained where necessary and handled in accordance
+  with applicable Mauritian data protection law.
+ </p>
+
+ <label class="check">
+  <input type="checkbox" name="privacy" required>
+  <span>I consent to the processing of my submitted
+  personal and professional information for the
+  stated registration and real estate business purposes,
+  subject to applicable data protection law.</span>
+ </label>
+
+ <label class="check">
+  <input type="checkbox" name="communication" required>
+  <span>I agree that K7 Hitech Properties may contact
+  me regarding this property enquiry and associated
+  professional arrangements.</span>
+ </label>
+</div>
+
+<!-- SECTION 8 -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">08</div>
+  <h2>Electronic Acknowledgement</h2>
+ </div>
+
+ <div class="grid">
+  <div class="full">
+   <label>Full legal name as acknowledgement *</label>
+   <input name="signature" required
+   placeholder="Type your complete legal name">
+  </div>
+
+  <div>
+   <label>Signing capacity *</label>
+   <select name="capacity" required>
+    <option value="">Select capacity</option>
+    <option>Individual</option>
+    <option>Property Owner</option>
+    <option>Director</option>
+    <option>Authorised Agent</option>
+    <option>Agency Representative</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Electronic acknowledgement date</label>
+   <input id="sigdate" readonly>
+  </div>
+ </div>
+
+ <div class="notice">
+  Typing your name records an electronic acknowledgement.
+  It is not a substitute for a legally required signature,
+  identity verification or formal contract execution.
+  A separate signed agreement may be required.
+ </div>
+</div>
+
+<!-- SUBMISSION -->
+
+<div class="card">
+ <div class="section-title">
+  <div class="number">09</div>
+  <h2>Final Registration Submission</h2>
+ </div>
+
+ <div class="notice">
+  Please review your information before submitting.
+  The WhatsApp submission will open with your registration
+  details for your review and confirmation.
+ </div>
+
+ <div class="buttons">
+  <button class="whatsapp" type="submit">
+   SUBMIT REGISTRATION VIA WHATSAPP
+  </button>
+
+  <button class="secondary" type="button"
+  onclick="window.print()">
+   PRINT REGISTRATION
+  </button>
+ </div>
+
+ <div id="status" class="status">
+  Registration message prepared. Please review and
+  send it through WhatsApp.
+ </div>
+
+ <p class="muted">
+  This website has no backend. Form information is not
+  automatically saved in a central database. WhatsApp
+  submission requires the user to press Send.
+ </p>
+</div>
+
+</form>
+</main>
+
+<footer>
+ <div class="brand">K7 <span>HITECH</span> PROPERTIES</div>
+ <p>PREMIUM REAL ESTATE SERVICES · MAURITIUS</p>
+ <p>Professional Property Sales | Rentals | Investments | Partnerships</p>
+ <strong>OFFICIAL BUSINESS CONTACT</strong>
+ <p>
+  <a href="https://wa.me/23057012560">+230 5701 2560</a>
+ </p>
+ <p class="muted">
+  © 2026 K7 Hitech Properties. All rights reserved.
+ </p>
+</footer>
+
+<script>
+const form = document.getElementById("k7form");
+
+function makeReference(){
+ const date = new Date();
+ const stamp = date.getFullYear().toString() +
+ String(date.getMonth()+1).padStart(2,"0") +
+ String(date.getDate()).padStart(2,"0");
+ const random = Math.floor(1000 + Math.random()*9000);
+ return "K7-" + stamp + "-" + random;
 }
 
-document.getElementById("receiptForm")
-.addEventListener("submit",async function(e){
+function updateDate(){
+ const now = new Date();
+ const formatted = now.toLocaleString("en-MU",{
+  dateStyle:"medium",
+  timeStyle:"short"
+ });
+ document.getElementById("regdate").value=formatted;
+ document.getElementById("sigdate").value=formatted;
+}
+
+document.getElementById("reference").value=makeReference();
+updateDate();
+
+document.querySelector('[name="introdate"]').value =
+ new Date().toISOString().slice(0,10);
+
+form.addEventListener("submit",function(e){
  e.preventDefault();
 
- const amount=Number(document.getElementById("amount").value);
- const name=document.getElementById("customer").value.trim();
- const file=document.getElementById("receipt").files[0];
- const status=document.getElementById("status");
+ if(!form.reportValidity()) return;
 
- if(!Number.isFinite(amount)||amount<=0){
-  status.textContent="Please enter a valid payment amount.";
-  return;
- }
+ const fd=new FormData(form);
 
- if(!name||!file)return;
-
- if(file.size>5*1024*1024){
-  status.textContent="Please upload a file smaller than 5 MB.";
-  return;
- }
-
- const allowed=[
-  "image/jpeg","image/png","image/webp","application/pdf"
+ const fields=[
+ ["Registration reference","reference"],
+ ["Registration date","regdate"],
+ ["Category","category"],
+ ["Purpose","purpose"],
+ ["Full legal name","fullname"],
+ ["Company","company"],
+ ["Mobile","mobile"],
+ ["Email","email"],
+ ["Country","country"],
+ ["Nationality","nationality"],
+ ["Position","position"],
+ ["Business registration","businessid"],
+ ["Contact address","contactaddress"],
+ ["Relationship","relationship"],
+ ["Property category","propertytype"],
+ ["Transaction","transaction"],
+ ["Location","location"],
+ ["Owner","owner"],
+ ["Owner contact","ownercontact"],
+ ["Price","price"],
+ ["Currency","currency"],
+ ["Bedrooms","bedrooms"],
+ ["Property size","size"],
+ ["Ownership status","ownership"],
+ ["Availability","availability"],
+ ["Description","description"],
+ ["Introduced by","introducer"],
+ ["Introduction date","introdate"],
+ ["Introduction channel","channel"],
+ ["Introduced party","introducedparty"],
+ ["Introduction details","introdetails"],
+ ["Commission arrangement","commissiontype"],
+ ["Commission percentage","commission"],
+ ["Commission amount","commissionamount"],
+ ["Paying party","payer"],
+ ["Protection period","protection"],
+ ["Agreement reference","agreementref"],
+ ["Electronic acknowledgement","signature"],
+ ["Signing capacity","capacity"],
+ ["Acknowledgement date","sigdate"]
  ];
 
- if(!allowed.includes(file.type)){
-  status.textContent="Please upload JPG, PNG, WEBP or PDF.";
-  return;
- }
+ let message =
+ "K7 HITECH PROPERTIES\n"+
+ "NEW PROFESSIONAL REAL ESTATE REGISTRATION\n"+
+ "--------------------------------\n";
 
- const message=
- "K7 PROPERTIES - PAYMENT RECEIPT\n\n"+
- "Customer: "+name+"\n"+
- "Amount: MUR "+amount.toFixed(2)+"\n"+
- "Bank: MCB Mauritius\n"+
- "Account: 000170510964\n"+
- "IBAN: MU82MCBL091700000964000MUR\n\n"+
- "Please verify my bank transfer. I will attach my receipt.";
+ fields.forEach(([label,key])=>{
+  message += "\n"+label+": "+(fd.get(key)||"Not provided");
+ });
 
- // WhatsApp cannot automatically attach a local screenshot.
- // The customer must attach it manually in WhatsApp.
- await navigator.clipboard.writeText(message).catch(()=>{});
+ message += "\n\nDECLARATIONS";
+ message += "\nNon-circumvention acknowledged: YES";
+ message += "\nInformation accuracy confirmed: YES";
+ message += "\nAuthority limitation acknowledged: YES";
+ message += "\nPrivacy consent: YES";
+ message += "\nCommunication consent: YES";
+ message += "\n\nPlease confirm receipt of this registration.";
+ message += "\nK7 HITECH PROPERTIES";
 
- const url="https://wa.me/23057012560?text="+
+ const url =
+ "https://wa.me/23057012560?text="+
  encodeURIComponent(message);
 
- window.open(url,"_blank");
+ document.getElementById("status").style.display="block";
 
- status.textContent=
- "WhatsApp opened. Please attach your payment screenshot and send your message. Payment remains pending verification.";
+ window.open(url,"_blank","noopener");
 });
 </script>
+
 </body>
 </html>
